@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility Statement | Veritas Motor Group</title>
+<meta name="description" content="Accessibility information and contact details for Veritas Motor Group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root {
+  --bg:#fff;
+  --text:#0b0b0b;
+  --muted:#6b6b6b;
+  --maxWidth:850px;
+}
+* { box-sizing:border-box; }
+html { min-height:100%; }
+body {
+  min-height:100vh;
+  margin:0;
+  padding:0 1.25rem;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.7;
+  color:var(--text);
+  background:var(--bg);
+}
+a { color:inherit; text-underline-offset:3px; }
+a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.site-header, main, footer { width:100%; max-width:var(--maxWidth); margin-left:auto; margin-right:auto; }
+.site-header { padding:2rem 0 1.5rem; border-bottom:1px solid #e5e5e5; }
+.site-header a { text-decoration:none; font-weight:700; letter-spacing:.04em; }
+.site-header .back-link { display:inline-block; margin-top:1rem; color:var(--muted); font-size:.9rem; font-weight:400; }
+main { padding:2rem 0 3rem; }
+h1 { margin:0 0 .5rem; font-size:clamp(2rem,5vw,2.7rem); line-height:1.15; letter-spacing:-.035em; }
+h2 { margin:2rem 0 .5rem; font-size:1.2rem; line-height:1.35; }
+p { margin:.65rem 0 1rem; }
+footer { padding:1.5rem 0 2rem; border-top:1px solid #e5e5e5; color:var(--muted); font-size:.9rem; }
+@media (max-width:600px) {
+  body { padding:0 1rem; }
+  .site-header { padding-top:1.5rem; }
+  main { padding-top:1.5rem; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href="index.html" aria-label="Veritas Motor Group home">VERITAS MOTOR GROUP</a>
+  <br><a class="back-link" href="index.html">← Back to homepage</a>
+</header>
+<main>
+<article aria-labelledby="page-title">
+  <h1 id="page-title">Accessibility Statement</h1>
+  <p>Veritas Motor Group is committed to ensuring digital accessibility for all users. If you experience difficulty accessing any content on this site, please contact us at <a href="mailto:veritasmotorgroup@gmail.com">veritasmotorgroup@gmail.com</a>, and we will make every reasonable effort to assist you.</p>
+  <h2>Contact us</h2>
+  <p>If you need assistance with any part of this website, you can reach us at <a href="mailto:veritasmotorgroup@gmail.com">veritasmotorgroup@gmail.com</a> or <a href="tel:+14082137459">(408) 213-7459</a>.</p>
+</article>
+</main>
+<footer>
+  <p>Veritas Motor Group · 1289 Reamwood Ave Suite C, Sunnyvale, CA 94089</p>
+  <p><a href="tel:+14082137459">(408) 213-7459</a> · <a href="mailto:veritasmotorgroup@gmail.com">veritasmotorgroup@gmail.com</a></p>
+  <p><a href="accessibility.html">Accessibility Statement</a> · <a href="privacy-policy.html">Privacy Policy</a></p>
+  <p>© <span id="year"></span> Veritas Motor Group</p>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
