@@ -4,6 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veritas Motor Group — Curated Used Cars</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CarDealer",
+  "name": "Veritas Motor Group",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1289 Reamwood Ave Suite C",
+    "addressLocality": "Sunnyvale",
+    "addressRegion": "CA",
+    "postalCode": "94089",
+    "addressCountry": "US"
+  },
+  "telephone": "+1-408-213-7459",
+  "url": "https://veritasmotorgroup.com/",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.41013832738134,
+    "longitude":  -121.98883909885433
+  },
+  "logo": "https://res.cloudinary.com/dyg8btkjp/image/upload/v1765567703/ChatGPT_Image_Dec_12_2025_11_28_07_AM_ywnvbz.jpg"
+}
+</script>
 <meta name="description" content="Veritas Motor Group offers curated premium used cars — carefully selected, inspected, and presented with transparency.">
 
 <!-- Google Analytics 4 -->
@@ -15,7 +38,12 @@
   gtag('config', 'G-W52BM4LHKE');
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.svg">
 <link rel="preload" as="image" href="https://res.cloudinary.com/dyg8btkjp/image/upload/v1765490703/kace-rodriguez-HX9fOoD9xN4-unsplash_f0bea6_riv5mt.jpg">
 
 <style>
@@ -209,6 +237,7 @@ main {
 }
 .inventory-item:nth-child(even) { grid-template-columns:560px 1fr; }
 .vehicle-figure {
+  margin:0;
   height:420px;
   overflow:hidden;
   border-radius:6px;
@@ -319,6 +348,7 @@ main {
   margin-left:auto;
   margin-right:auto;
 }
+.financing-note { margin-top:-1rem; font-size:.95rem; }
 .form-wrapper { max-width:600px; margin:0 auto; }
 .form-group { display:flex; flex-direction:column; margin-bottom:1.5rem; }
 .form-group label {
@@ -390,13 +420,13 @@ footer {
 }
 footer address { font-style:normal; }
 
-/* Fade-up */
-.fade-up {
+/* Fade-up: visible by default; animation is enabled only after JS initializes. */
+.js-motion .fade-up {
   opacity:0;
   transform:translateY(30px);
   transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.3,1);
 }
-.fade-up.visible { opacity:1; transform:none; }
+.js-motion .fade-up.visible { opacity:1; transform:none; }
 
 /* Contact modal */
 .modal {
@@ -593,7 +623,7 @@ footer address { font-style:normal; }
     animation-duration:.01ms !important;
     transition-duration:.01ms !important;
   }
-  .fade-up { opacity:1; transform:none; }
+  .js-motion .fade-up { opacity:1; transform:none; }
 }
 </style>
 </head>
@@ -641,12 +671,11 @@ footer address { font-style:normal; }
         aria-haspopup="dialog"
         aria-label="View all 21 photos of the 2011 BMW X3 xDrive35i">
         <img
-          loading="lazy"
-          decoding="async"
-          src="https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg"
-          alt="2011 BMW X3 xDrive35i"
-          width="560"
-          height="420">
+          loading="eager" decoding="async" fetchpriority="high"
+          src="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg"
+          srcset="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_480/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg 480w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg 800w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_1200/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg 1200w"
+          sizes="(max-width: 980px) 100vw, 560px"
+          alt="2011 BMW X3 xDrive35i" width="560" height="420">
         <span class="photo-hint" aria-hidden="true">View 21 Photos</span>
       </figure>
 
@@ -661,7 +690,7 @@ footer address { font-style:normal; }
           <div class="spec" role="listitem"><small>Price</small>$5,995</div>
         </div>
         <div class="actions">
-          <button type="button" class="btn" onclick="openModal('I am interested in the 2011 BMW X3 xDrive35i listed at $5,995. Please contact me with more information.')">Request Info</button>
+          <button type="button" class="btn" data-request-info data-vehicle="bmw-x3" data-price="$5,995">Request Info</button>
         </div>
       </div>
     </article>
@@ -675,12 +704,11 @@ footer address { font-style:normal; }
         aria-haspopup="dialog"
         aria-label="View all 21 photos of the 2008 Acura TL">
         <img
-          loading="lazy"
-          decoding="async"
-          src="https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800936/PXL_20261108_010328892_tmijfh.jpg"
-          alt="2008 Acura TL"
-          width="560"
-          height="420">
+          loading="lazy" decoding="async" fetchpriority="low"
+          src="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1795800936/PXL_20261108_010328892_tmijfh.jpg"
+          srcset="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_480/v1795800936/PXL_20261108_010328892_tmijfh.jpg 480w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1795800936/PXL_20261108_010328892_tmijfh.jpg 800w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_1200/v1795800936/PXL_20261108_010328892_tmijfh.jpg 1200w"
+          sizes="(max-width: 980px) 100vw, 560px"
+          alt="2008 Acura TL" width="560" height="420">
         <span class="photo-hint" aria-hidden="true">View 21 Photos</span>
       </figure>
 
@@ -695,7 +723,7 @@ footer address { font-style:normal; }
           <div class="spec" role="listitem"><small>Price</small>$3,495</div>
         </div>
         <div class="actions">
-          <button type="button" class="btn" onclick="openModal('I am interested in the 2008 Acura TL listed at $3,495. Please contact me with more information.')">Request Info</button>
+          <button type="button" class="btn" data-request-info data-vehicle="acura-tl" data-price="$3,495">Request Info</button>
         </div>
       </div>
     </article>
@@ -703,7 +731,7 @@ footer address { font-style:normal; }
     <!-- Item 3: 2010 Ford F-150 Raptor -->
     <article class="inventory-item fade-up" aria-labelledby="veh-2010-f150-raptor-title">
       <figure class="vehicle-figure vehicle-coming-soon">
-        <img loading="lazy" decoding="async" fetchpriority="low" src="https://res.cloudinary.com/dyg8btkjp/image/upload/v1765603249/joey-chacon-wyVdoMqF184-unsplash_wdwkoo.jpg" alt="2010 Ford F-150 Raptor off-road" width="560" height="420">
+        <img loading="lazy" decoding="async" fetchpriority="low" src="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1765603249/joey-chacon-wyVdoMqF184-unsplash_wdwkoo.jpg" srcset="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_480/v1765603249/joey-chacon-wyVdoMqF184-unsplash_wdwkoo.jpg 480w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1765603249/joey-chacon-wyVdoMqF184-unsplash_wdwkoo.jpg 800w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_1200/v1765603249/joey-chacon-wyVdoMqF184-unsplash_wdwkoo.jpg 1200w" sizes="(max-width: 980px) 100vw, 560px" alt="2010 Ford F-150 Raptor off-road" width="560" height="420">
       </figure>
       <div class="vehicle-meta">
         <div class="kicker">2010 • Ford</div>
@@ -723,6 +751,7 @@ footer address { font-style:normal; }
   <section class="contact-section fade-up" id="contact-anchor" style="scroll-margin-top:120px;">
     <h2>Get in Touch</h2>
     <p>Interested in a vehicle or have questions? We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.</p>
+    <p class="financing-note"><strong>Financing:</strong> We don't offer in-house financing, but we're happy to work with your bank or credit union.</p>
     <div class="form-wrapper">
       <div id="formStatus" class="form-status" aria-live="polite" aria-atomic="true"></div>
       <div id="formStatusVisible" class="form-status-visible" aria-hidden="true"></div>
@@ -764,7 +793,7 @@ footer address { font-style:normal; }
 <footer>
   <address>1289 Reamwood Ave Suite C, Sunnyvale, CA 94089</address>
   <p><a href="tel:+14082137459">(408) 213-7459</a></p>
-  <p>&copy; 2025 Veritas Motor Group — Serving the community with integrity.</p>
+  <p>&copy; <span id="copyrightYear"></span> Veritas Motor Group — Serving the community with integrity.</p>
   <section aria-labelledby="accessibility-heading">
     <h2 id="accessibility-heading" style="margin:1rem 0 0;">Accessibility Statement</h2>
     <p style="max-width:56ch;margin:.5rem auto 0;">
@@ -811,7 +840,7 @@ footer address { font-style:normal; }
 
 <!-- Gallery modal -->
 <div class="gallery-modal" id="galleryModal" aria-hidden="true">
-  <div class="gallery-container" role="dialog" aria-modal="true" aria-labelledby="gallery-heading">
+  <div class="gallery-container" role="dialog" aria-modal="true" aria-labelledby="gallery-heading" tabindex="-1">
     <button type="button" class="gallery-close-btn" aria-label="Close gallery">✕</button>
     <h2 id="gallery-heading" class="visually-hidden">Vehicle image gallery</h2>
     <div class="gallery-main">
@@ -829,7 +858,9 @@ footer address { font-style:normal; }
 </div>
 
 <script>
-// Photos are in the exact order provided.
+document.documentElement.classList.add('js-motion');
+
+// Vehicle photo URLs remain the originals. Cloudinary creates optimized variants on demand.
 const vehicleGalleries = {
   'bmw-x3': [
     'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg',
@@ -884,10 +915,91 @@ const vehicleNames = {
   'acura-tl':'2008 Acura TL'
 };
 
-let currentGallery = [];
-let currentImageIndex = 0;
-let currentVehicleName = '';
-let lastGalleryFocusedElement = null;
+const cloudinaryTransform = (url, transform) => url.replace('/image/upload/', `/image/upload/${transform}/`);
+const thumbnailUrl = url => cloudinaryTransform(url, 'f_auto,q_auto,w_160,h_160,c_fill,g_auto');
+
+// One modal manager owns focus, scroll locking, inert background, and exclusivity.
+const modalManager = (() => {
+  let activeModal = null;
+  let previousFocus = null;
+  let previousBodyOverflow = '';
+  let inertSnapshot = new Map();
+
+  const focusableIn = container => Array.from(container.querySelectorAll(
+    'button:not(:disabled),[href],input:not(:disabled),textarea:not(:disabled),select:not(:disabled),[tabindex]:not([tabindex="-1"])'
+  )).filter(el => el.getClientRects().length && !el.closest('.hp-field'));
+
+  function setBackgroundInert(active) {
+    if (active) {
+      inertSnapshot.clear();
+      Array.from(document.body.children).forEach(child => {
+        if (child === active) return;
+        inertSnapshot.set(child, child.inert);
+        child.inert = true;
+      });
+    } else {
+      inertSnapshot.forEach((wasInert, child) => { child.inert = wasInert; });
+      inertSnapshot.clear();
+    }
+  }
+
+  function open(element, initialFocus) {
+    if (activeModal || !element) return false;
+    activeModal = element;
+    previousFocus = document.activeElement;
+    previousBodyOverflow = document.body.style.overflow;
+    setBackgroundInert(element);
+    document.body.style.overflow = 'hidden';
+    element.classList.add('open');
+    element.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => {
+      const target = typeof initialFocus === 'function' ? initialFocus() : initialFocus;
+      (target || element.querySelector('[role="dialog"]') || element).focus();
+    });
+    return true;
+  }
+
+  function close(element) {
+    if (!activeModal || (element && element !== activeModal)) return false;
+    const closing = activeModal;
+    closing.classList.remove('open');
+    closing.setAttribute('aria-hidden', 'true');
+    activeModal = null;
+    setBackgroundInert(false);
+    document.body.style.overflow = previousBodyOverflow;
+    const focusTarget = previousFocus;
+    previousFocus = null;
+    if (focusTarget && focusTarget.isConnected) requestAnimationFrame(() => focusTarget.focus());
+    return true;
+  }
+
+  document.addEventListener('keydown', event => {
+    if (!activeModal) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (activeModal.id === 'galleryModal') closeGallery();
+      else closeContactModal();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const dialog = activeModal.querySelector('[role="dialog"]') || activeModal;
+      const items = focusableIn(dialog);
+      if (!items.length) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  return { open, close, get active() { return activeModal; } };
+})();
 
 const galleryModal = document.getElementById('galleryModal');
 const galleryMainImage = document.getElementById('galleryMainImage');
@@ -897,56 +1009,76 @@ const galleryPrev = document.getElementById('galleryPrev');
 const galleryNext = document.getElementById('galleryNext');
 const galleryThumbnails = document.getElementById('galleryThumbnails');
 const galleryCloseBtn = document.querySelector('.gallery-close-btn');
+let currentGallery = [];
+let currentImageIndex = 0;
+let currentVehicleName = '';
+let thumbnailObserver = null;
 
-function initGallery(vehicleId) {
-  currentGallery = vehicleGalleries[vehicleId] || [];
-  if (!currentGallery.length) return;
+function createThumbnail(url, index) {
+  const thumb = document.createElement('button');
+  thumb.type = 'button';
+  thumb.className = 'gallery-thumb';
+  thumb.setAttribute('aria-label', `View photo ${index + 1} of ${currentGallery.length}`);
+  thumb.dataset.index = String(index);
+  const image = document.createElement('img');
+  image.alt = `${currentVehicleName} thumbnail ${index + 1}`;
+  image.decoding = 'async';
+  image.loading = 'lazy';
+  image.width = 80;
+  image.height = 80;
+  image.dataset.src = thumbnailUrl(url);
+  if (index === 0) {
+    image.src = image.dataset.src;
+    image.loading = 'eager';
+  } else if (thumbnailObserver) {
+    thumbnailObserver.observe(image);
+  }
+  thumb.appendChild(image);
+  thumb.addEventListener('click', () => goToImage(index));
+  return thumb;
+}
 
+function initGallery(vehicleId, trigger) {
+  const gallery = vehicleGalleries[vehicleId] || [];
+  if (!gallery.length || modalManager.active) return;
+  currentGallery = gallery;
   currentImageIndex = 0;
   currentVehicleName = vehicleNames[vehicleId] || 'Vehicle';
   document.getElementById('gallery-heading').textContent = currentVehicleName + ' image gallery';
   galleryTotal.textContent = currentGallery.length;
   galleryThumbnails.innerHTML = '';
+  if (thumbnailObserver) thumbnailObserver.disconnect();
+  thumbnailObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        if (!img.src) img.src = img.dataset.src;
+        thumbnailObserver.unobserve(img);
+      }
+    });
+  }, { root: galleryThumbnails, rootMargin: '0px 240px 0px 240px', threshold: 0.01 }) : null;
 
-  currentGallery.forEach((url,index) => {
-    const thumb = document.createElement('button');
-    thumb.type = 'button';
-    thumb.className = 'gallery-thumb';
-    thumb.setAttribute('aria-label', `View photo ${index + 1} of ${currentGallery.length}`);
-
-    const image = document.createElement('img');
-    image.src = url;
-    image.alt = `${currentVehicleName} thumbnail ${index + 1}`;
-    image.decoding = 'async';
-    image.loading = 'lazy';
-    image.width = 80;
-    image.height = 80;
-    thumb.appendChild(image);
-
-    thumb.addEventListener('click', () => goToImage(index));
-    galleryThumbnails.appendChild(thumb);
-  });
-
-  lastGalleryFocusedElement = document.activeElement;
+  currentGallery.forEach((url, index) => galleryThumbnails.appendChild(createThumbnail(url, index)));
   updateGalleryDisplay();
-  galleryModal.classList.add('open');
-  galleryModal.setAttribute('aria-hidden','false');
-  document.body.style.overflow = 'hidden';
   galleryThumbnails.scrollLeft = 0;
-  galleryCloseBtn.focus();
+  modalManager.open(galleryModal, galleryCloseBtn);
 }
 
 function updateGalleryDisplay() {
-  galleryMainImage.src = currentGallery[currentImageIndex];
+  // Only the selected image receives its original URL; no full-size images are fetched in advance.
+  const selectedUrl = currentGallery[currentImageIndex];
+  if (galleryMainImage.dataset.original !== selectedUrl) {
+    galleryMainImage.removeAttribute('srcset');
+    galleryMainImage.src = selectedUrl;
+    galleryMainImage.dataset.original = selectedUrl;
+  }
   galleryMainImage.alt = `${currentVehicleName} — photo ${currentImageIndex + 1} of ${currentGallery.length}`;
   galleryCounter.textContent = currentImageIndex + 1;
-
-  galleryThumbnails.querySelectorAll('.gallery-thumb').forEach((thumb,index) => {
+  galleryThumbnails.querySelectorAll('.gallery-thumb').forEach((thumb, index) => {
     const active = index === currentImageIndex;
-    thumb.classList.toggle('active',active);
-    thumb.setAttribute('aria-pressed',String(active));
+    thumb.classList.toggle('active', active);
+    thumb.setAttribute('aria-pressed', String(active));
   });
-
   galleryPrev.disabled = currentImageIndex === 0;
   galleryNext.disabled = currentImageIndex === currentGallery.length - 1;
 }
@@ -954,293 +1086,203 @@ function updateGalleryDisplay() {
 function goToImage(index) {
   if (index < 0 || index >= currentGallery.length) return;
   currentImageIndex = index;
-  updateGalleryDisplay();
-
-  const activeThumb = galleryThumbnails.children[index];
-  if (activeThumb) {
-    galleryThumbnails.scrollLeft =
-      activeThumb.offsetLeft -
-      galleryThumbnails.offsetLeft -
-      galleryThumbnails.clientWidth / 2 +
-      activeThumb.clientWidth / 2;
+  const thumb = galleryThumbnails.children[index];
+  const img = thumb && thumb.querySelector('img');
+  if (img && !img.src) {
+    img.src = img.dataset.src;
+    if (thumbnailObserver) thumbnailObserver.unobserve(img);
   }
+  updateGalleryDisplay();
+  if (thumb) thumb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
 }
 
 function closeGallery() {
-  galleryModal.classList.remove('open');
-  galleryModal.setAttribute('aria-hidden','true');
-  document.body.style.overflow = '';
-  if (lastGalleryFocusedElement) lastGalleryFocusedElement.focus();
+  if (thumbnailObserver) thumbnailObserver.disconnect();
+  modalManager.close(galleryModal);
 }
 
-document.addEventListener('click',event => {
-  const trigger = event.target.closest('.gallery-trigger');
-  if (trigger) {
-    trigger.focus();
-    initGallery(trigger.dataset.vehicle);
+function openContactModal(prefill = '') {
+  if (modalManager.active) return;
+  const modal = document.getElementById('modalContact');
+  document.getElementById('modal-message').value = prefill;
+  document.getElementById('modalFormStatus').textContent = '';
+  modalManager.open(modal, () => document.getElementById('modal-name'));
+}
+
+function closeContactModal() {
+  modalManager.close(document.getElementById('modalContact'));
+}
+
+// One delegated click listener handles all gallery and request-info controls.
+document.addEventListener('click', event => {
+  const requestButton = event.target.closest('[data-request-info]');
+  if (requestButton) {
+    const name = vehicleNames[requestButton.dataset.vehicle] || 'a vehicle';
+    const price = requestButton.dataset.price || '';
+    openContactModal(`I am interested in the ${name}${price ? ` listed at ${price}` : ''}. Please contact me with more information.`);
+    return;
   }
+  const galleryTrigger = event.target.closest('.gallery-trigger');
+  if (galleryTrigger) initGallery(galleryTrigger.dataset.vehicle, galleryTrigger);
 });
 
-document.addEventListener('keydown',event => {
+document.addEventListener('keydown', event => {
   const trigger = event.target.closest && event.target.closest('.gallery-trigger');
   if (trigger && (event.key === 'Enter' || event.key === ' ')) {
     event.preventDefault();
-    initGallery(trigger.dataset.vehicle);
+    initGallery(trigger.dataset.vehicle, trigger);
   }
 });
 
-galleryPrev.addEventListener('click',() => goToImage(currentImageIndex - 1));
-galleryNext.addEventListener('click',() => goToImage(currentImageIndex + 1));
-galleryCloseBtn.addEventListener('click',closeGallery);
-galleryModal.addEventListener('click',event => {
-  if (event.target === galleryModal) closeGallery();
-});
+galleryPrev.addEventListener('click', () => goToImage(currentImageIndex - 1));
+galleryNext.addEventListener('click', () => goToImage(currentImageIndex + 1));
+galleryCloseBtn.addEventListener('click', closeGallery);
+galleryModal.addEventListener('click', event => { if (event.target === galleryModal) closeGallery(); });
+const contactModal = document.getElementById('modalContact');
+contactModal.querySelector('.modal-close').addEventListener('click', closeContactModal);
+contactModal.querySelector('.modal-cancel').addEventListener('click', closeContactModal);
+contactModal.addEventListener('click', event => { if (event.target === contactModal) closeContactModal(); });
 
-function trapFocus(event,container) {
-  const focusable = Array.from(container.querySelectorAll(
-    'button:not(:disabled),[href],input:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])'
-  )).filter(element => element.getClientRects().length > 0 && !element.closest('.hp-field'));
-
-  if (!focusable.length) return;
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-}
-
-document.addEventListener('keydown',event => {
-  if (!galleryModal.classList.contains('open')) return;
-  if (event.key === 'ArrowLeft') {
-    event.preventDefault();
-    goToImage(currentImageIndex - 1);
-  }
-  if (event.key === 'ArrowRight') {
-    event.preventDefault();
-    goToImage(currentImageIndex + 1);
-  }
-  if (event.key === 'Escape') closeGallery();
-  if (event.key === 'Tab') trapFocus(event,galleryModal);
-});
-
-// Fade-up animation
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
+// Fade-up enhancement: content remains visible if JavaScript or IntersectionObserver is unavailable.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const fadeObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        fadeObserver.unobserve(entry.target);
       }
     });
-  },{threshold:.12});
-  document.querySelectorAll('.fade-up').forEach(element => observer.observe(element));
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(element => fadeObserver.observe(element));
 } else {
   document.querySelectorAll('.fade-up').forEach(element => element.classList.add('visible'));
 }
 
-// Contact modal
-const modal = document.getElementById('modalContact');
-const modalClose = document.querySelector('.modal-close');
-const modalCancel = document.querySelector('.modal-cancel');
-const modalFormStatus = document.getElementById('modalFormStatus');
-let lastFocusedElement = null;
-
-function openModal(prefill = '') {
-  lastFocusedElement = document.activeElement;
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden','false');
-  document.body.style.overflow = 'hidden';
-  document.getElementById('modal-message').value = prefill;
-  modalFormStatus.textContent = '';
-  requestAnimationFrame(() => document.getElementById('modal-name').focus());
-}
-
-function closeModal() {
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden','true');
-  document.body.style.overflow = '';
-  if (lastFocusedElement) lastFocusedElement.focus();
-}
-
-modalClose.addEventListener('click',closeModal);
-modalCancel.addEventListener('click',closeModal);
-modal.addEventListener('click',event => {
-  if (event.target === modal) closeModal();
-});
-document.addEventListener('keydown',event => {
-  if (!modal.classList.contains('open')) return;
-  if (event.key === 'Escape') closeModal();
-  if (event.key === 'Tab') trapFocus(event,modal);
-});
-
-document.querySelector('.brand').addEventListener('click',event => {
+// Header brand returns to the top.
+document.querySelector('.brand').addEventListener('click', event => {
   event.preventDefault();
-  window.scrollTo({
-    top:0,
-    behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-  });
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 
-// Contact page form
-const contactPageForm = document.getElementById('contactPageForm');
+// Shared Basin submission + validation for both forms.
+const pageForm = document.getElementById('contactPageForm');
+const modalForm = document.getElementById('contactForm');
+const modalFormStatus = document.getElementById('modalFormStatus');
+const contactSuccess = document.getElementById('contactSuccess');
 const formStatus = document.getElementById('formStatus');
 const formStatusVisible = document.getElementById('formStatusVisible');
-const contactSuccess = document.getElementById('contactSuccess');
+const phoneText = 'Please try again or call (408) 213-7459.';
 
-function setPageStatus(message,type) {
+function setPageStatus(message, type = '') {
   formStatus.textContent = message;
   formStatusVisible.textContent = message;
   formStatusVisible.className = 'form-status-visible' + (type ? ' ' + type : '');
-  formStatusVisible.setAttribute('aria-hidden',message ? 'false' : 'true');
+  formStatusVisible.setAttribute('aria-hidden', message ? 'false' : 'true');
 }
 
 function clearFieldError(field) {
   field.classList.remove('input-error');
   field.removeAttribute('aria-invalid');
   field.removeAttribute('aria-describedby');
-  const errorElement = document.getElementById('error-' + field.id);
+  const errorElement = field.id ? document.getElementById('error-' + field.id) : null;
   if (errorElement) errorElement.textContent = '';
 }
 
-const pageFields = [
-  {id:'contact-name',requiredMsg:'Name is required.'},
-  {id:'contact-email',requiredMsg:'Email is required.'},
-  {id:'contact-message',requiredMsg:'Message is required.'}
-];
-
-contactPageForm.addEventListener('submit',async event => {
-  event.preventDefault();
-  setPageStatus('','');
-  contactSuccess.classList.remove('show');
-  let firstErrorField = null;
-
-  pageFields.forEach(({id,requiredMsg}) => {
-    const field = document.getElementById(id);
-    const errorElement = document.getElementById('error-' + id);
-    clearFieldError(field);
-
-    let error = '';
-    if (!field.value.trim()) {
-      error = requiredMsg;
-    } else if (id === 'contact-email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(field.value.trim())) {
-      error = 'Please enter a valid email address, such as name@example.com.';
-    }
-
-    if (error) {
-      errorElement.textContent = error;
-      field.classList.add('input-error');
-      field.setAttribute('aria-invalid','true');
-      field.setAttribute('aria-describedby',errorElement.id);
-      if (!firstErrorField) firstErrorField = field;
-    }
-  });
-
-  if (firstErrorField) {
-    setPageStatus('Please correct the errors in the form.','error');
-    firstErrorField.focus();
-    firstErrorField.scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
-
-  const submitButton = contactPageForm.querySelector('[type="submit"]');
-  submitButton.disabled = true;
-  submitButton.textContent = 'Sending...';
-
-  try {
-    const response = await fetch(contactPageForm.action,{
-      method:'POST',
-      headers:{'Accept':'application/json'},
-      body:new FormData(contactPageForm)
-    });
-    if (!response.ok) throw new Error('Submission failed: ' + response.status);
-
-    contactPageForm.reset();
-    pageFields.forEach(({id}) => clearFieldError(document.getElementById(id)));
-    contactSuccess.classList.add('show');
-    setPageStatus('Message sent successfully.','success');
-    setTimeout(() => contactSuccess.classList.remove('show'),5000);
-  } catch (error) {
-    console.error('Form submission error:',error);
-    setPageStatus('Error sending message. Please try again or call (408) 213-7459.','error');
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = 'Send Message';
-  }
-});
-
-contactPageForm.addEventListener('reset',() => {
-  pageFields.forEach(({id}) => clearFieldError(document.getElementById(id)));
-  contactSuccess.classList.remove('show');
-  setPageStatus('','');
-});
-
-// Contact modal form
-const modalForm = document.getElementById('contactForm');
-
-modalForm.addEventListener('submit',async event => {
-  event.preventDefault();
-  modalFormStatus.textContent = '';
-
-  const fields = Array.from(modalForm.querySelectorAll('input[required],textarea[required]'));
-  let firstErrorField = null;
-
+function validateForm(form) {
+  let firstInvalid = null;
+  const fields = Array.from(form.querySelectorAll('input[required], textarea[required]'));
   fields.forEach(field => {
     clearFieldError(field);
-    const empty = !field.value.trim();
-    const invalidEmail = field.type === 'email' &&
-      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(field.value.trim());
-
-    if (empty || invalidEmail) {
+    let message = '';
+    if (!field.value.trim()) message = `${field.labels?.[0]?.textContent || 'This field'} is required.`;
+    else if (field.type === 'email' && field.validity.typeMismatch) message = 'Please enter a valid email address.';
+    if (message) {
       field.classList.add('input-error');
-      field.setAttribute('aria-invalid','true');
-      if (!firstErrorField) firstErrorField = field;
+      field.setAttribute('aria-invalid', 'true');
+      const errorElement = document.getElementById('error-' + field.id);
+      if (errorElement) {
+        errorElement.textContent = message;
+        field.setAttribute('aria-describedby', errorElement.id);
+      }
+      if (!firstInvalid) firstInvalid = field;
     }
   });
+  return { valid: !firstInvalid, firstInvalid };
+}
 
-  if (firstErrorField) {
-    modalFormStatus.textContent = 'Please complete all required fields and enter a valid email address.';
-    firstErrorField.focus();
+async function submitBasinForm(form, { isModal = false } = {}) {
+  const status = isModal ? modalFormStatus : null;
+  const submitButton = form.querySelector('[type="submit"]');
+  if (status) status.textContent = '';
+  if (!isModal) {
+    setPageStatus('', '');
+    contactSuccess.classList.remove('show');
+  }
+  const validation = validateForm(form);
+  if (!validation.valid) {
+    const message = 'Please correct the highlighted fields and try again.';
+    if (status) status.textContent = message;
+    else setPageStatus(message, 'error');
+    validation.firstInvalid.focus();
+    if (!isModal) validation.firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
 
-  const submitButton = modalForm.querySelector('[type="submit"]');
+  const originalLabel = submitButton.textContent;
   submitButton.disabled = true;
   submitButton.textContent = 'Sending...';
-
   try {
-    const response = await fetch(modalForm.action,{
-      method:'POST',
-      headers:{'Accept':'application/json'},
-      body:new FormData(modalForm)
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
     });
-    if (!response.ok) throw new Error('Submission failed: ' + response.status);
-
-    modalForm.reset();
-    fields.forEach(clearFieldError);
-    closeModal();
-    setPageStatus('Message sent successfully. We will get back to you soon.','success');
-    alert('Message sent successfully! We will get back to you soon.');
+    if (!response.ok) throw new Error(`Basin returned ${response.status}`);
+    form.reset();
+    form.querySelectorAll('input, textarea').forEach(clearFieldError);
+    if (isModal) {
+      closeContactModal();
+      contactSuccess.textContent = '✓ Message sent successfully! We will get back to you soon.';
+      contactSuccess.classList.add('show');
+      setPageStatus('Message sent successfully. We will get back to you soon.', 'success');
+      contactSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      contactSuccess.classList.add('show');
+      setPageStatus('Message sent successfully. We will get back to you soon.', 'success');
+      contactSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   } catch (error) {
-    console.error('Form submission error:',error);
-    modalFormStatus.textContent = 'Error sending message. Please try again or call (408) 213-7459.';
+    console.error('Form submission error:', error);
+    const message = `There was a problem sending your message. ${phoneText}`;
+    if (status) status.textContent = message;
+    else setPageStatus(message, 'error');
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = 'Send';
+    submitButton.textContent = originalLabel;
   }
-});
+}
 
-document.querySelectorAll('input,textarea').forEach(field => {
-  field.addEventListener('input',() => {
-    clearFieldError(field);
-    if (contactPageForm.contains(field)) setPageStatus('','');
-    if (modalForm.contains(field)) modalFormStatus.textContent = '';
-  });
+pageForm.addEventListener('submit', event => {
+  event.preventDefault();
+  submitBasinForm(pageForm);
 });
+modalForm.addEventListener('submit', event => {
+  event.preventDefault();
+  submitBasinForm(modalForm, { isModal: true });
+});
+pageForm.addEventListener('reset', () => {
+  pageForm.querySelectorAll('input, textarea').forEach(clearFieldError);
+  contactSuccess.classList.remove('show');
+  setPageStatus('', '');
+});
+[pageForm, modalForm].forEach(form => form.addEventListener('input', event => {
+  if (!event.target.matches('input, textarea')) return;
+  clearFieldError(event.target);
+  if (form === pageForm) setPageStatus('', '');
+  else modalFormStatus.textContent = '';
+}));
+
+document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
