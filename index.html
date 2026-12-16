@@ -631,6 +631,30 @@ footer address { font-style:normal; }
   }
   .js-motion .fade-up { opacity:1; transform:none; }
 }
+
+
+
+footer .footer-legal-links {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.65rem;
+  margin-top:1.25rem;
+  font-size:.875rem;
+}
+footer .footer-legal-links a {
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+footer .footer-legal-links a:hover { color:var(--text); }
+footer .footer-legal-links a:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:4px;
+  border-radius:2px;
+}
+
 </style>
 </head>
 
@@ -771,15 +795,12 @@ footer address { font-style:normal; }
   <address>1289 Reamwood Ave Suite C, Sunnyvale, CA 94089</address>
   <p><a href="tel:+14082137459">(408) 213-7459</a></p>
   <p>&copy; <span id="copyrightYear"></span> Veritas Motor Group — Serving the community with integrity.</p>
-  <section aria-labelledby="accessibility-heading">
-    <h2 id="accessibility-heading" style="margin:1rem 0 0;">Accessibility Statement</h2>
-    <p style="max-width:56ch;margin:.5rem auto 0;">
-      Veritas Motor Group is committed to ensuring digital accessibility for all users.
-      If you experience difficulty accessing any content on this site, please contact us at
-      <a href="mailto:veritasmotorgroup@gmail.com">veritasmotorgroup@gmail.com</a>,
-      and we will make every reasonable effort to assist you.
-    </p>
-  </section>
+  <nav class="footer-legal-links" aria-label="Legal information">
+    <a href="accessibility.html">Accessibility Statement</a>
+    <span aria-hidden="true">|</span>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+
 </footer>
 
 <!-- Contact modal -->
