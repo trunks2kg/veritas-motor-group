@@ -21,8 +21,8 @@
   "url": "https://veritasmotorgroup.com/",
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 37.41013832738134,
-    "longitude":  -121.98883909885433
+    "latitude": 37.4147,
+    "longitude": -122.0257
   },
   "logo": "https://res.cloudinary.com/dyg8btkjp/image/upload/v1765567703/ChatGPT_Image_Dec_12_2025_11_28_07_AM_ywnvbz.jpg"
 }
@@ -56,7 +56,8 @@
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-html,body { height:100%; overflow-x:hidden; }
+html { min-height:100%; overflow-x:hidden; }
+body { min-height:100vh; overflow-x:hidden; }
 body {
   margin:0;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
@@ -662,39 +663,6 @@ footer address { font-style:normal; }
   <div id="inventory-anchor" style="scroll-margin-top:120px;"></div>
   <div id="inventory" class="inventory-list" aria-label="Vehicle inventory">
 
-    <!-- Item 1: 2011 BMW X3 xDrive35i -->
-    <article class="inventory-item fade-up" aria-labelledby="veh-2011-bmw-x3-title">
-      <figure class="vehicle-figure gallery-trigger"
-        data-vehicle="bmw-x3"
-        tabindex="0"
-        role="button"
-        aria-haspopup="dialog"
-        aria-label="View all 21 photos of the 2011 BMW X3 xDrive35i">
-        <img
-          loading="eager" decoding="async" fetchpriority="high"
-          src="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg"
-          srcset="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_480/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg 480w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg 800w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_1200/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg 1200w"
-          sizes="(max-width: 980px) 100vw, 560px"
-          alt="2011 BMW X3 xDrive35i" width="560" height="420">
-        <span class="photo-hint" aria-hidden="true">View 21 Photos</span>
-      </figure>
-
-      <div class="vehicle-meta">
-        <div class="kicker">2011 • BMW</div>
-        <h2 class="vehicle-title" id="veh-2011-bmw-x3-title">2011 BMW X3 xDrive35i</h2>
-        <p class="vehicle-copy">The 2011 BMW X3 xDrive35i blends turbocharged inline-six performance with xDrive all-wheel drive and everyday SUV versatility. A refined cabin and responsive handling make it a compelling choice for commuting and weekend getaways.</p>
-        <div class="specs" role="list">
-          <div class="spec" role="listitem"><small>Model</small>X3 xDrive35i</div>
-          <div class="spec" role="listitem"><small>Transmission</small>Automatic</div>
-          <div class="spec" role="listitem"><small>Mileage</small>149,300</div>
-          <div class="spec" role="listitem"><small>Price</small>$5,995</div>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn" data-request-info data-vehicle="bmw-x3" data-price="$5,995">Request Info</button>
-        </div>
-      </div>
-    </article>
-
     <!-- Item 2: 2008 Acura TL -->
     <article class="inventory-item fade-up" aria-labelledby="veh-2008-acura-tl-title">
       <figure class="vehicle-figure gallery-trigger"
@@ -862,29 +830,6 @@ document.documentElement.classList.add('js-motion');
 
 // Vehicle photo URLs remain the originals. Cloudinary creates optimized variants on demand.
 const vehicleGalleries = {
-  'bmw-x3': [
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292631/PXL_20261028_010257671_3_kmrvdi.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292632/PXL_20261028_010304974_2_gnxmof.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292632/PXL_20261028_010352744_xrfjmt.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292632/PXL_20261028_010406690_r1bocq.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292632/PXL_20261028_010401429_mymzut.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292633/PXL_20261028_010414178_a2d6mb.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292633/PXL_20261028_010423848_bnrftl.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292634/PXL_20261028_010431571.MP_zkgojw.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292634/PXL_20261028_010848236_2_ow3wyc.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292634/PXL_20261028_010858384_2_yrujpl.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292635/PXL_20261028_010911630_2_yckkvm.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292635/PXL_20261028_010920339_2_tlf2wi.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292636/PXL_20261028_010932877_2_vakwvg.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292636/PXL_20261028_010744853_2_vwbkyr.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292637/PXL_20261028_010820480_2_dzrsya.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292638/PXL_20261028_010755468_2_vattpm.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292638/PXL_20261028_010813193_2_ozpwuf.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292638/PXL_20261028_010946066_2_xvrblp.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292638/PXL_20261028_010940035_2_oovo3d.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292639/PXL_20261028_011001040_2_mlnvqz.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1793292639/PXL_20261028_010954773_2_afdcje.jpg'
-  ],
   'acura-tl': [
     'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800936/PXL_20261108_010328892_tmijfh.jpg',
     'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800937/PXL_20261108_010336144_dxuwe5.jpg',
@@ -911,7 +856,6 @@ const vehicleGalleries = {
 };
 
 const vehicleNames = {
-  'bmw-x3':'2011 BMW X3 xDrive35i',
   'acura-tl':'2008 Acura TL'
 };
 
@@ -979,6 +923,12 @@ const modalManager = (() => {
       event.preventDefault();
       if (activeModal.id === 'galleryModal') closeGallery();
       else closeContactModal();
+      return;
+    }
+    // Desktop keyboard navigation for the active photo gallery.
+    if (activeModal.id === 'galleryModal' && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+      event.preventDefault();
+      goToImage(currentImageIndex + (event.key === 'ArrowRight' ? 1 : -1));
       return;
     }
     if (event.key === 'Tab') {
