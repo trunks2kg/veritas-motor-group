@@ -696,39 +696,7 @@ footer .footer-legal-links a:focus-visible {
   <div id="inventory-anchor" style="scroll-margin-top:120px;"></div>
   <div id="inventory" class="inventory-list" aria-label="Vehicle inventory">
 
-    <!-- Item 2: 2008 Acura TL -->
-    <article class="inventory-item fade-up" aria-labelledby="veh-2008-acura-tl-title">
-      <figure class="vehicle-figure gallery-trigger"
-        data-vehicle="acura-tl"
-        tabindex="0"
-        role="button"
-        aria-haspopup="dialog"
-        aria-label="View all 21 photos of the 2008 Acura TL">
-        <img
-          loading="lazy" decoding="async" fetchpriority="low"
-          src="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1795800936/PXL_20261108_010328892_tmijfh.jpg"
-          srcset="https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_480/v1795800936/PXL_20261108_010328892_tmijfh.jpg 480w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_800/v1795800936/PXL_20261108_010328892_tmijfh.jpg 800w, https://res.cloudinary.com/dyg8btkjp/image/upload/f_auto,q_auto,w_1200/v1795800936/PXL_20261108_010328892_tmijfh.jpg 1200w"
-          sizes="(max-width: 980px) 100vw, 560px"
-          alt="2008 Acura TL" width="560" height="420">
-        <span class="photo-hint" aria-hidden="true">View 21 Photos</span>
-      </figure>
-
-      <div class="vehicle-meta">
-        <div class="kicker">2008 • Acura</div>
-        <h2 class="vehicle-title" id="veh-2008-acura-tl-title">2008 Acura TL</h2>
-        <p class="vehicle-copy">The 2008 Acura TL pairs a smooth 3.2L V6 with a roomy, well-equipped cabin and a comfortable, composed ride. A refined sport sedan that delivers strong everyday value and plenty of luxury for the price.</p>
-        <div class="specs" role="list">
-          <div class="spec" role="listitem"><small>Model</small>TL</div>
-          <div class="spec" role="listitem"><small>Transmission</small>Automatic</div>
-          <div class="spec" role="listitem"><small>Mileage</small>232,000</div>
-          <div class="spec" role="listitem"><small>Price</small>$3,495</div>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn" data-request-info data-vehicle="acura-tl" data-price="$3,495">Request Info</button>
-        </div>
-      </div>
-    </article>
-
+    
     <!-- Item 3: 2010 Ford F-150 Raptor -->
     <article class="inventory-item fade-up" aria-labelledby="veh-2010-f150-raptor-title">
       <figure class="vehicle-figure vehicle-coming-soon">
@@ -863,35 +831,9 @@ footer .footer-legal-links a:focus-visible {
 document.documentElement.classList.add('js-motion');
 
 // Vehicle photo URLs remain the originals. Cloudinary creates optimized variants on demand.
-const vehicleGalleries = {
-  'acura-tl': [
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800936/PXL_20261108_010328892_tmijfh.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800937/PXL_20261108_010336144_dxuwe5.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800937/PXL_20261108_010352892_nmcocv.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800937/PXL_20261108_010359144_pxhvkq.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800938/PXL_20261108_010406053_reg1jl.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800939/PXL_20261108_010412112_od6l6i.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800939/PXL_20261108_010421306_bsorrh.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800940/PXL_20261108_010429278_lhn069.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800941/PXL_20261108_010440963_rirfoj.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800942/PXL_20261108_010545721_gu0kh6.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800942/PXL_20261108_010556572_gvqy2m.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800943/PXL_20261108_010627411_priuok.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800943/PXL_20261108_010605111_lamrjt.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800944/PXL_20261108_010615170.MP_m8qxni.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800944/PXL_20261108_011044399_2_o325oy.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800945/PXL_20261108_011018134_2_irt4pc.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800946/PXL_20261108_010933862_oakwxw.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800946/PXL_20261108_010703362_sisy0c.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800947/PXL_20261108_010656630_vshl6u.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800948/PXL_20261108_010648518_xwq5mq.jpg',
-    'https://res.cloudinary.com/dyg8btkjp/image/upload/v1795800948/PXL_20261108_010642322_zo8o3o.jpg'
-  ]
-};
+const vehicleGalleries = {};
 
-const vehicleNames = {
-  'acura-tl':'2008 Acura TL'
-};
+const vehicleNames = {};
 
 const cloudinaryTransform = (url, transform) => url.replace('/image/upload/', `/image/upload/${transform}/`);
 const thumbnailUrl = url => cloudinaryTransform(url, 'f_auto,q_auto,w_160,h_160,c_fill,g_auto');
